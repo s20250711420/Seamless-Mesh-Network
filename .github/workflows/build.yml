@@ -13,7 +13,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - - name: Checkout code
+      - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: main
@@ -21,26 +21,5 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Build HexDrop
+      - name: Build Seamless-Mesh-Network
         run: cargo build --release
-
-      - name: Upload Windows App
-        if: matrix.os == 'windows-latest'
-        uses: actions/upload-artifact@v4
-        with:
-          name: HexDrop-Windows
-          path: target/release/hexdrop-core.exe
-
-      - name: Upload Mac App
-        if: matrix.os == 'macos-latest'
-        uses: actions/upload-artifact@v4
-        with:
-          name: HexDrop-Mac
-          path: target/release/hexdrop-core
-
-      - name: Upload Linux App
-        if: matrix.os == 'ubuntu-latest'
-        uses: actions/upload-artifact@v4
-        with:
-          name: HexDrop-Linux
-          path: target/release/hexdrop-core
